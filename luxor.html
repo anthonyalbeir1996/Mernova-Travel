@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html>
+  <body>
+      <p>luxor.html</p>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Luxor Adventure | Mernova Travel</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f7f7;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #111;
+            padding: 18px 7%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #d4af37;
+        }
+
+        .hero {
+            height: 75vh;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.55),
+                    rgba(0,0,0,.55)
+                ),
+                url("https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=2000&q=85")
+                center / cover;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            max-width: 750px;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #777;
+        }
+
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .about-text h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+        .info-section {
+            background: #f3f0e8;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.08);
+        }
+
+        .info-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .attractions {
+            background: white;
+        }
+
+        .attraction-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .attraction-card {
+            background: #f7f7f7;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .attraction-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .attraction-content {
+            padding: 25px;
+        }
+
+        .attraction-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .attraction-content p {
+            color: #666;
+        }
+
+        .highlights {
+            background: #111;
+            color: white;
+        }
+
+        .highlights h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 40px;
+        }
+
+        .highlight-list {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .highlight-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+            font-size: 18px;
+        }
+
+        .highlight-item span {
+            color: #d4af37;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .itinerary {
+            background: #f7f7f7;
+        }
+
+        .timeline {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #d4af37;
+            border-radius: 0 10px 10px 0;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,.06);
+        }
+
+        .timeline-item h3 {
+            color: #d4af37;
+            margin-bottom: 8px;
+        }
+
+        .included {
+            background: white;
+        }
+
+        .included-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .included-box {
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .included-box h3 {
+            margin-bottom: 20px;
+            font-size: 25px;
+        }
+
+        .included-box ul {
+            list-style: none;
+        }
+
+        .included-box li {
+            margin: 12px 0;
+        }
+
+        .yes {
+            background: #eef8ee;
+        }
+
+        .no {
+            background: #fff1f1;
+        }
+
+        .yes li::before {
+            content: "✓";
+            color: green;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .no li::before {
+            content: "✕";
+            color: red;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .booking {
+            background: #f3f0e8;
+            text-align: center;
+        }
+
+        .booking h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: #d4af37;
+            font-size: 50px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d4af37;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #b8941f;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 30px;
+        }
+
+        @media(max-width: 768px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .included-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+                height: 300px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <nav>
+
+        <div class="logo">
+          Mernova TRAVEL
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="index.html#tours">Tours</a>
+            </li>
+
+            <li>
+                <a href="index.html#booking">Booking</a>
+            </li>
+
+            <li>
+                <a href="index.html#premium">
+                    Premium Services
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html#contact">Contact</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Luxor Adventure
+        </h1>
+
+        <p>
+            Explore the world's greatest open-air museum
+            and discover the magnificent treasures of Ancient Egypt.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about">
+
+    <div class="container">
+
+        <div class="about-content">
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85"
+                    alt="Luxor Egypt"
+                >
+
+            </div>
+
+
+            <div class="about-text">
+
+                <h2>
+                    Discover Luxor
+                </h2>
+
+                <p>
+                    Luxor is one of the most important historical
+                    destinations in Egypt and is often described
+                    as the world's greatest open-air museum.
+                </p>
+
+                <p>
+                    The city was once the ancient capital of Egypt,
+                    known as Thebes. Today, visitors can explore
+                    magnificent temples, royal tombs and monuments.
+                </p>
+
+                <p>
+                    Our Luxor Adventure takes you through thousands
+                    of years of Egyptian history with a professional
+                    guide and comfortable transportation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INFORMATION -->
+
+<section class="info-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                Tour Information
+            </h2>
+
+            <p>
+                Everything you need to know about your Luxor adventure.
+            </p>
+
+        </div>
+
+
+        <div class="info-grid">
+
+
+            <div class="info-card">
+
+                <div class="icon">📍</div>
+
+                <h3>
+                    Location
+                </h3>
+
+                <p>
+                    Luxor, Upper Egypt
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icon">⏱️</div>
+
+                <h3>
+                    Duration
+                </h3>
+
+                <p>
+                    Approximately 6–8 Hours
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icon">🏛️</div>
+
+                <h3>
+                    Tour Type
+                </h3>
+
+                <p>
+                    Historical & Cultural
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icon">👨‍👩‍👧‍👦</div>
+
+                <h3>
+                    Suitable For
+                </h3>
+
+                <p>
+                    Families, Couples & Groups
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ATTRACTIONS -->
+
+<section class="attractions">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                Main Attractions
+            </h2>
+
+            <p>
+                Discover the most famous landmarks of Luxor.
+            </p>
+
+        </div>
+
+
+        <div class="attraction-grid">
+
+
+            <div class="attraction-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1000&q=85"
+                    alt="Valley of the Kings"
+                >
+
+                <div class="attraction-content">
+
+                    <h3>
+                        Valley of the Kings
+                    </h3>
+
+                    <p>
+                        Explore the famous royal necropolis
+                        where many ancient Egyptian pharaohs
+                        were buried.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="attraction-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85"
+                    alt="Karnak Temple"
+                >
+
+                <div class="attraction-content">
+
+                    <h3>
+                        Karnak Temple
+                    </h3>
+
+                    <p>
+                        Walk through the magnificent Karnak
+                        Temple complex, one of the largest
+                        religious complexes of the ancient world.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="attraction-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1000&q=85"
+                    alt="Luxor Temple"
+                >
+
+                <div class="attraction-content">
+
+                    <h3>
+                        Luxor Temple
+                    </h3>
+
+                    <p>
+                        Discover the beautiful Luxor Temple
+                        located in the heart of the modern city.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HIGHLIGHTS -->
+
+<section class="highlights">
+
+    <div class="container">
+
+        <h2>
+            Tour Highlights
+        </h2>
+
+
+        <div class="highlight-list">
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Visit the Valley of the Kings.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Explore Karnak Temple.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Visit Luxor Temple.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                See the Colossi of Memnon.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Learn about Ancient Egyptian civilization.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Professional Egyptologist guide.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Comfortable private transportation.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ITINERARY -->
+
+<section class="itinerary">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                Suggested Itinerary
+            </h2>
+
+            <p>
+                A full-day Luxor experience.
+            </p>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    08:00 AM — Hotel Pickup
+                </h3>
+
+                <p>
+                    Meet your private driver and professional
+                    tour guide at your hotel.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    09:00 AM — Valley of the Kings
+                </h3>
+
+                <p>
+                    Explore the ancient royal tombs and
+                    discover the fascinating history of the pharaohs.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    11:30 AM — Temple of Hatshepsut
+                </h3>
+
+                <p>
+                    Visit the impressive temple dedicated
+                    to one of Egypt's most famous female pharaohs.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    01:00 PM — Lunch
+                </h3>
+
+                <p>
+                    Enjoy an optional traditional Egyptian lunch
+                    at a local restaurant.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    02:30 PM — Karnak Temple
+                </h3>
+
+                <p>
+                    Explore the magnificent halls, columns
+                    and monuments of Karnak Temple.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    04:00 PM — Luxor Temple
+                </h3>
+
+                <p>
+                    Discover one of Luxor's most iconic
+                    ancient monuments.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    05:00 PM — Return
+                </h3>
+
+                <p>
+                    Return comfortably to your hotel.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INCLUDED -->
+
+<section class="included">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                What's Included?
+            </h2>
+
+        </div>
+
+
+        <div class="included-grid">
+
+
+            <div class="included-box yes">
+
+                <h3>
+                    Included
+                </h3>
+
+                <ul>
+
+                    <li>
+                        Professional Egyptologist guide
+                    </li>
+
+                    <li>
+                        Private air-conditioned transportation
+                    </li>
+
+                    <li>
+                        Hotel pickup and drop-off
+                    </li>
+
+                    <li>
+                        Bottled water
+                    </li>
+
+                    <li>
+                        Flexible itinerary
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="included-box no">
+
+                <h3>
+                    Not Included
+                </h3>
+
+                <ul>
+
+                    <li>
+                        Entrance tickets
+                    </li>
+
+                    <li>
+                        Lunch
+                    </li>
+
+                    <li>
+                        Personal expenses
+                    </li>
+
+                    <li>
+                        Optional activities
+                    </li>
+
+                    <li>
+                        Gratuities
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOOKING -->
+
+<section class="booking">
+
+    <div class="container">
+
+        <h2>
+            Ready to Explore Luxor?
+        </h2>
+
+        <p>
+            Discover thousands of years of Egyptian history.
+        </p>
+
+        <div class="price">
+            From $180
+        </div>
+
+        <a
+            href="index.html#booking"
+            class="btn"
+        >
+            Book This Tour
+        </a>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 Mernova Travel. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

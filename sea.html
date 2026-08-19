@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html>
+  <body>
+      <p>red.html</p>
+  </body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Red Sea Escape | Mernova Travel</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f7f7;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #111;
+            padding: 18px 7%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #d4af37;
+        }
+
+        .hero {
+            height: 75vh;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.45),
+                    rgba(0,0,0,.45)
+                ),
+                url("https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=2000&q=85")
+                center / cover;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            max-width: 750px;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #777;
+        }
+
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .about-text h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+        .info-section {
+            background: #eaf6f8;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,.08);
+        }
+
+        .info-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .activities {
+            background: white;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .activity-card {
+            background: #f7f7f7;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .activity-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .activity-content {
+            padding: 25px;
+        }
+
+        .activity-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .activity-content p {
+            color: #666;
+        }
+
+        .highlights {
+            background: #111;
+            color: white;
+        }
+
+        .highlights h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 40px;
+        }
+
+        .highlight-list {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .highlight-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+            font-size: 18px;
+        }
+
+        .highlight-item span {
+            color: #d4af37;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .itinerary {
+            background: #f7f7f7;
+        }
+
+        .timeline {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #d4af37;
+            border-radius: 0 10px 10px 0;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,.06);
+        }
+
+        .timeline-item h3 {
+            color: #d4af37;
+            margin-bottom: 8px;
+        }
+
+        .included {
+            background: white;
+        }
+
+        .included-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .included-box {
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .included-box h3 {
+            margin-bottom: 20px;
+            font-size: 25px;
+        }
+
+        .included-box ul {
+            list-style: none;
+        }
+
+        .included-box li {
+            margin: 12px 0;
+        }
+
+        .yes {
+            background: #eef8ee;
+        }
+
+        .no {
+            background: #fff1f1;
+        }
+
+        .yes li::before {
+            content: "✓";
+            color: green;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .no li::before {
+            content: "✕";
+            color: red;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .booking {
+            background: #eaf6f8;
+            text-align: center;
+        }
+
+        .booking h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: #d4af37;
+            font-size: 50px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d4af37;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #b8941f;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 30px;
+        }
+
+        @media(max-width: 768px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .included-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+                height: 300px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <nav>
+
+        <div class="logo">
+          Mernova TRAVEL
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="index.html#tours">Tours</a>
+            </li>
+
+            <li>
+                <a href="index.html#booking">Booking</a>
+            </li>
+
+            <li>
+                <a href="index.html#premium">
+                    Premium Services
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html#contact">Contact</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Red Sea Escape
+        </h1>
+
+        <p>
+            Relax on Egypt's stunning Red Sea coast
+            and discover crystal-clear waters,
+            colorful coral reefs and unforgettable adventures.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about">
+
+    <div class="container">
+
+        <div class="about-content">
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=85"
+                    alt="Red Sea Egypt"
+                >
+
+            </div>
+
+
+            <div class="about-text">
+
+                <h2>
+                    Escape to the Red Sea
+                </h2>
+
+                <p>
+                    The Red Sea is one of Egypt's most beautiful
+                    coastal destinations, famous for its warm waters,
+                    coral reefs and spectacular marine life.
+                </p>
+
+                <p>
+                    Whether you want to relax on the beach,
+                    explore the underwater world or enjoy
+                    exciting water activities, the Red Sea
+                    offers something for every traveler.
+                </p>
+
+                <p>
+                    Our Red Sea Escape combines relaxation,
+                    adventure and unforgettable coastal experiences.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INFORMATION -->
+
+<section class="info-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                Tour Information
+            </h2>
+
+            <p>
+                Everything you need to know about your Red Sea escape.
+            </p>
+
+        </div>
+
+
+        <div class="info-grid">
+
+
+            <div class="info-card">
+
+                <div class="icon">
+                    📍
+                </div>
+
+                <h3>
+                    Location
+                </h3>
+
+                <p>
+                    Hurghada, Red Sea, Egypt
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icon">
+                    ⏱️
+                </div>
+
+                <h3>
+                    Duration
+                </h3>
+
+                <p>
+                    3–5 Days
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icon">
+                    🤿
+                </div>
+
+                <h3>
+                    Activities
+                </h3>
+
+                <p>
+                    Diving, Snorkeling & Boat Trips
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icon">
+                    👨‍👩‍👧‍👦
+                </div>
+
+                <h3>
+                    Suitable For
+                </h3>
+
+                <p>
+                    Families, Couples & Adventure Lovers
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ACTIVITIES -->
+
+<section class="activities">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                Experiences & Activities
+            </h2>
+
+            <p>
+                Choose from a variety of unforgettable Red Sea experiences.
+            </p>
+
+        </div>
+
+
+        <div class="activity-grid">
+
+
+            <div class="activity-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=85"
+                    alt="Scuba Diving"
+                >
+
+                <div class="activity-content">
+
+                    <h3>
+                        Scuba Diving
+                    </h3>
+
+                    <p>
+                        Explore colorful coral reefs and
+                        discover the incredible underwater
+                        world of the Red Sea.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="activity-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1551244072-5d12893278ab?auto=format&fit=crop&w=1000&q=85"
+                    alt="Snorkeling"
+                >
+
+                <div class="activity-content">
+
+                    <h3>
+                        Snorkeling
+                    </h3>
+
+                    <p>
+                        Swim through crystal-clear waters
+                        and enjoy the beautiful marine life.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="activity-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85"
+                    alt="Beach"
+                >
+
+                <div class="activity-content">
+
+                    <h3>
+                        Beach Relaxation
+                    </h3>
+
+                    <p>
+                        Relax on beautiful beaches and
+                        enjoy the warm Egyptian sunshine.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HIGHLIGHTS -->
+
+<section class="highlights">
+
+    <div class="container">
+
+        <h2>
+            Tour Highlights
+        </h2>
+
+
+        <div class="highlight-list">
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Relax on beautiful Red Sea beaches.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Discover colorful coral reefs.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Enjoy snorkeling and diving.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Enjoy a relaxing boat trip.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Experience the crystal-clear waters.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Enjoy comfortable transportation.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Perfect for couples and families.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ITINERARY -->
+
+<section class="itinerary">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                Suggested Itinerary
+            </h2>
+
+            <p>
+                A relaxing and exciting Red Sea experience.
+            </p>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    Day 1 — Arrival
+                </h3>
+
+                <p>
+                    Airport or hotel transfer, check-in
+                    and free time to relax at the resort.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    Day 2 — Snorkeling & Boat Trip
+                </h3>
+
+                <p>
+                    Enjoy a full-day boat trip with snorkeling
+                    opportunities and time to relax at sea.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    Day 3 — Diving Adventure
+                </h3>
+
+                <p>
+                    Discover the amazing underwater world
+                    with an optional diving experience.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    Day 4 — Beach Day
+                </h3>
+
+                <p>
+                    Enjoy a relaxing day at the beach
+                    or choose an optional desert adventure.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    Day 5 — Departure
+                </h3>
+
+                <p>
+                    Check out and transfer to the airport
+                    or your next destination.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INCLUDED -->
+
+<section class="included">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                What's Included?
+            </h2>
+
+        </div>
+
+
+        <div class="included-grid">
+
+
+            <div class="included-box yes">
+
+                <h3>
+                    Included
+                </h3>
+
+                <ul>
+
+                    <li>
+                        Hotel accommodation
+                    </li>
+
+                    <li>
+                        Airport or hotel transfers
+                    </li>
+
+                    <li>
+                        Selected boat trip
+                    </li>
+
+                    <li>
+                        Snorkeling equipment
+                    </li>
+
+                    <li>
+                        Professional assistance
+                    </li>
+
+                    <li>
+                        Bottled water
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="included-box no">
+
+                <h3>
+                    Not Included
+                </h3>
+
+                <ul>
+
+                    <li>
+                        International flights
+                    </li>
+
+                    <li>
+                        Personal expenses
+                    </li>
+
+                    <li>
+                        Diving certification fees
+                    </li>
+
+                    <li>
+                        Optional activities
+                    </li>
+
+                    <li>
+                        Meals not mentioned
+                    </li>
+
+                    <li>
+                        Gratuities
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOOKING -->
+
+<section class="booking">
+
+    <div class="container">
+
+        <h2>
+            Ready for Your Red Sea Escape?
+        </h2>
+
+        <p>
+            Relax, explore and experience the beauty
+            of Egypt's Red Sea.
+        </p>
+
+        <div class="price">
+            From $250
+        </div>
+
+        <a
+            href="index.html#booking"
+            class="btn"
+        >
+            Book This Tour
+        </a>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 Mernova Travel. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

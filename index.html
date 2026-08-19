@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Mernova Travel | Discover Egypt</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #222;
+        background: #f8f8f8;
+        line-height: 1.6;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 1000;
+        padding: 15px 7%;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        color: #d4af37;
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+      }
+
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #d4af37;
+      }
+
+      .hero {
+        height: 100vh;
+
+        background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+          url('https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=2000&q=80')
+            center/cover;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        padding: 20px;
+      }
+
+      .hero-content h1 {
+        font-size: 60px;
+        margin-bottom: 20px;
+      }
+
+      .hero-content p {
+        font-size: 22px;
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        display: inline-block;
+        background: #d4af37;
+        color: white;
+        padding: 14px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: #b8941f;
+        transform: translateY(-2px);
+      }
+
+      section {
+        padding: 90px 7%;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .section-title h2 {
+        font-size: 38px;
+        color: #222;
+        margin-bottom: 10px;
+      }
+
+      .section-title p {
+        color: #777;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+      }
+
+      .card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .card-content {
+        padding: 25px;
+      }
+
+      .card-content h3 {
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .price {
+        color: #d4af37;
+        font-size: 22px;
+        font-weight: bold;
+        margin: 15px 0;
+      }
+
+      .booking {
+        background: #111;
+        color: white;
+      }
+
+      .booking .section-title h2,
+      .booking .section-title p {
+        color: white;
+      }
+
+      .form-container {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        color: #222;
+        padding: 35px;
+        border-radius: 15px;
+      }
+
+      form {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: bold;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 15px;
+      }
+
+      textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+
+      .submit-area {
+        text-align: center;
+      }
+
+      .premium {
+        background: #f1eee5;
+      }
+
+      .premium-card {
+        background: #111;
+        color: white;
+      }
+
+      .premium-card h3 {
+        color: #d4af37;
+      }
+
+      .inquiry {
+        background: white;
+      }
+
+      .contact {
+        background: #222;
+        color: white;
+        text-align: center;
+      }
+
+      .contact-info {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 40px;
+        margin-top: 30px;
+      }
+
+      .contact-box {
+        min-width: 200px;
+      }
+
+      .contact-box h3 {
+        color: #d4af37;
+        margin-bottom: 10px;
+      }
+
+      footer {
+        background: #111;
+        color: #aaa;
+        text-align: center;
+        padding: 25px;
+      }
+
+      .success-message {
+        display: none;
+        margin-top: 20px;
+        padding: 15px;
+        background: #dff5df;
+        color: #207520;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      @media (max-width: 768px) {
+        nav ul {
+          display: none;
+        }
+
+        .hero-content h1 {
+          font-size: 40px;
+        }
+
+        form {
+          grid-template-columns: 1fr;
+        }
+
+        .full {
+          grid-column: auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =========================
+     HEADER
+========================= -->
+
+    <header>
+      <nav>
+        <div class="logo">Mernova Travel</div>
+
+        <ul>
+          <li>
+            <a href="#home">Home</a>
+          </li>
+
+          <li>
+            <a href="#tours">Tours</a>
+          </li>
+
+          <li>
+            <a href="#booking">Booking</a>
+          </li>
+
+          <li>
+            <a href="#premium">Premium Services</a>
+          </li>
+
+          <li>
+            <a href="#inquiries">Inquiries</a>
+          </li>
+
+          <li>
+            <a href="#contact">Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- =========================
+     HERO
+========================= -->
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Discover Egypt</h1>
+
+        <p>
+          Explore the wonders of Egypt with unforgettable travel experiences.
+        </p>
+
+        <a href="#booking" class="btn"> Book Your Trip </a>
+      </div>
+    </section>
+
+    <!-- =========================
+     TOURS
+========================= -->
+
+    <section id="tours">
+      <div class="section-title">
+        <h2>Our Popular Tours</h2>
+
+        <p>Discover Egypt's most amazing destinations.</p>
+      </div>
+
+      <div class="cards">
+        <!-- PYRAMIDS -->
+
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1000&q=80"
+            alt="Pyramids and Sphinx"
+          />
+
+          <div class="card-content">
+            <h3>Pyramids & Sphinx</h3>
+
+            <p>Explore the legendary Pyramids of Giza and the Great Sphinx.</p>
+
+            <div class="price">From $80</div>
+
+            <a href="pyramids.html" class="btn"> View Details </a>
+          </div>
+        </div>
+
+        <!-- NILE -->
+
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1553913861-c0fddf2619ee?auto=format&fit=crop&w=1000&q=80"
+            alt="Nile Cruise"
+          />
+
+          <div class="card-content">
+            <h3>Nile Cruise</h3>
+
+            <p>Enjoy a luxury cruise between Luxor and Aswan.</p>
+
+            <div class="price">From $450</div>
+
+            <a href="nile.html" class="btn"> View Details </a>
+          </div>
+        </div>
+
+        <!-- LUXOR -->
+
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=80"
+            alt="Luxor"
+          />
+
+          <div class="card-content">
+            <h3>Luxor Adventure</h3>
+
+            <p>
+              Visit the Valley of the Kings and the ancient temples of Luxor.
+            </p>
+
+            <div class="price">From $180</div>
+
+            <a href="luxor.html" class="btn"> View Details </a>
+          </div>
+        </div>
+
+        <!-- RED SEA -->
+
+        <div class="card">
+          <img
+            src="https://images.unsplash.com/photo-1544986581-efac024faf62?auto=format&fit=crop&w=1000&q=80"
+            alt="Red Sea"
+          />
+
+          <div class="card-content">
+            <h3>Red Sea Escape</h3>
+
+            <p>Relax on beautiful beaches and enjoy unforgettable diving.</p>
+
+            <div class="price">From $250</div>
+
+            <a href="sea.html" class="btn"> View Details </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+     BOOKING
+========================= -->
+
+    <section class="booking" id="booking">
+      <div class="section-title">
+        <h2>Book Your Trip</h2>
+
+        <p>Fill in the form and our travel team will contact you.</p>
+      </div>
+
+      <div class="form-container">
+        <form id="bookingForm">
+          <div>
+            <label> Full Name </label>
+
+            <input
+              type="text"
+              name="fullName"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div>
+            <label> Email Address </label>
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div>
+            <label> Phone Number </label>
+
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Enter your phone number"
+              required
+            />
+          </div>
+
+          <div>
+            <label> Travel Date </label>
+
+            <input type="date" name="travelDate" required />
+          </div>
+
+          <div>
+            <label> Number of Travelers </label>
+
+            <input type="number" name="travelers" min="1" value="1" required />
+          </div>
+
+          <div>
+            <label> Select Tour </label>
+
+            <select name="tour" required>
+              <option value="">Choose a tour</option>
+
+              <option value="Pyramids & Sphinx">Pyramids & Sphinx</option>
+
+              <option value="Nile Cruise">Nile Cruise</option>
+
+              <option value="Luxor Adventure">Luxor Adventure</option>
+
+              <option value="Red Sea Escape">Red Sea Escape</option>
+
+              <option value="Custom Tour">Custom Tour</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label> Special Requests </label>
+
+            <textarea
+              name="specialRequests"
+              placeholder="Tell us about your preferences..."
+            ></textarea>
+          </div>
+
+          <div class="full submit-area">
+            <button class="btn" type="submit">Submit Booking</button>
+          </div>
+        </form>
+
+        <div class="success-message" id="bookingSuccess">
+          Your booking request has been submitted successfully! Our team will
+          contact you shortly.
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+     PREMIUM SERVICES
+========================= -->
+
+    <section class="premium" id="premium">
+      <div class="section-title">
+        <h2>Premium Services</h2>
+
+        <p>Make your journey more comfortable and exclusive.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card premium-card">
+          <div class="card-content">
+            <h3>VIP Airport Transfer</h3>
+
+            <p>Private luxury transportation from the airport to your hotel.</p>
+          </div>
+        </div>
+
+        <div class="card premium-card">
+          <div class="card-content">
+            <h3>Private Tour Guide</h3>
+
+            <p>Enjoy your trip with a professional private Egyptologist.</p>
+          </div>
+        </div>
+
+        <div class="card premium-card">
+          <div class="card-content">
+            <h3>Luxury Accommodation</h3>
+
+            <p>Premium hotels and luxury resorts selected for your comfort.</p>
+          </div>
+        </div>
+
+        <div class="card premium-card">
+          <div class="card-content">
+            <h3>Private Yacht</h3>
+
+            <p>Experience the Red Sea or Nile on a private luxury yacht.</p>
+          </div>
+        </div>
+
+        <div class="card premium-card">
+          <div class="card-content">
+            <h3>Corporate Travel</h3>
+
+            <p>
+              Complete travel solutions for companies and business executives.
+            </p>
+          </div>
+        </div>
+
+        <div class="card premium-card">
+          <div class="card-content">
+            <h3>Customized Experiences</h3>
+
+            <p>
+              We create personalized itineraries according to your interests.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+     INQUIRIES
+========================= -->
+
+    <section class="inquiry" id="inquiries">
+      <div class="section-title">
+        <h2>Travel Inquiries</h2>
+
+        <p>Have a question? Send us your inquiry and our team will help you.</p>
+      </div>
+
+      <div class="form-container">
+        <form id="inquiryForm">
+          <div>
+            <label> Full Name </label>
+
+            <input
+              type="text"
+              name="fullName"
+              placeholder="Your name"
+              required
+            />
+          </div>
+
+          <div>
+            <label> Email </label>
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Your email"
+              required
+            />
+          </div>
+
+          <div>
+            <label> Inquiry Type </label>
+
+            <select name="inquiryType" required>
+              <option value="">Select inquiry type</option>
+
+              <option value="Tour Information">Tour Information</option>
+
+              <option value="Hotel Booking">Hotel Booking</option>
+
+              <option value="Transportation">Transportation</option>
+
+              <option value="Visa Assistance">Visa Assistance</option>
+
+              <option value="Private Tours">Private Tours</option>
+
+              <option value="Corporate Travel">Corporate Travel</option>
+
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label> Phone </label>
+
+            <input type="tel" name="phone" placeholder="Your phone number" />
+          </div>
+
+          <div class="full">
+            <label> Your Message </label>
+
+            <textarea
+              name="message"
+              placeholder="Write your question here..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="full submit-area">
+            <button type="submit" class="btn">Send Inquiry</button>
+          </div>
+        </form>
+
+        <div class="success-message" id="inquirySuccess">
+          Thank you! Your inquiry has been received. We will get back to you
+          soon.
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+     CONTACT
+========================= -->
+
+    <section class="contact" id="contact">
+      <div class="section-title">
+        <h2 style="color: white">Contact Us</h2>
+
+        <p style="color: #ccc">
+          We are ready to help you plan your perfect journey.
+        </p>
+      </div>
+
+      <div class="contact-info">
+        <div class="contact-box">
+          <h3>Email</h3>
+
+          <p>info@Mernovatravel.com</p>
+        </div>
+
+        <div class="contact-box">
+          <h3>Phone</h3>
+
+          <p>+20 1281195502</p>
+        </div>
+
+        <div class="contact-box">
+          <h3>Location</h3>
+
+          <p>Cairo, Egypt</p>
+        </div>
+
+        <div class="contact-box">
+          <h3>Working Hours</h3>
+
+          <p>Daily: 9:00 AM - 9:00 PM</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+     FOOTER
+========================= -->
+
+    <footer>
+      <p>© 2026 Mernova Travel. All Rights Reserved.</p>
+    </footer>
+
+    <!-- =========================
+     SUPABASE
+========================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+      const SUPABASE_URL = 'https://vsdikoeluxlhqrzydpdb.supabase.co';
+
+      const SUPABASE_KEY = 'sb_publishable__yaMhmBq1xfM-NIdld21AA_H334_Q84';
+
+      const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+      );
+
+      // =====================================
+      // BOOKING FORM
+      // =====================================
+
+      const bookingForm = document.getElementById('bookingForm');
+
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', async function (event) {
+          event.preventDefault();
+
+          const formData = new FormData(bookingForm);
+
+          const bookingData = {
+            full_name: formData.get('fullName'),
+
+            email: formData.get('email'),
+
+            phone: formData.get('phone'),
+
+            travel_date: formData.get('travelDate'),
+
+            travelers: Number(formData.get('travelers')),
+
+            tour: formData.get('tour'),
+
+            special_requests: formData.get('specialRequests'),
+          };
+
+          console.log('Sending booking to Supabase:', bookingData);
+
+          const { error } = await supabaseClient
+            .from('bookings')
+            .insert([bookingData]);
+
+          if (error) {
+            console.error('Booking Error:', error);
+
+            alert('Booking Error: ' + error.message);
+
+            return;
+          }
+
+          const successMessage = document.getElementById('bookingSuccess');
+
+          if (successMessage) {
+            successMessage.style.display = 'block';
+          }
+
+          alert('Booking submitted successfully!');
+
+          bookingForm.reset();
+        });
+      }
+
+      // =====================================
+      // INQUIRY FORM
+      // =====================================
+
+      const inquiryForm = document.getElementById('inquiryForm');
+
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', async function (event) {
+          event.preventDefault();
+
+          const formData = new FormData(inquiryForm);
+
+          const inquiryData = {
+            full_name: formData.get('fullName'),
+
+            email: formData.get('email'),
+
+            inquiry_type: formData.get('inquiryType'),
+
+            phone: formData.get('phone'),
+
+            message: formData.get('message'),
+          };
+
+          console.log('Sending inquiry to Supabase:', inquiryData);
+
+          const { error } = await supabaseClient
+            .from('inquiries')
+            .insert([inquiryData]);
+
+          if (error) {
+            console.error('Inquiry Error:', error);
+
+            alert('Inquiry Error: ' + error.message);
+
+            return;
+          }
+
+          const successMessage = document.getElementById('inquirySuccess');
+
+          if (successMessage) {
+            successMessage.style.display = 'block';
+          }
+
+          alert('Your inquiry has been sent successfully!');
+
+          inquiryForm.reset();
+        });
+      }
+    </script>
+  </body>
+</html>

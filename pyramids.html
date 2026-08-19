@@ -1,0 +1,1058 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pyramids & Sphinx | Mervova Travel</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f7f7;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            background: #111;
+            padding: 18px 7%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #d4af37;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            height: 75vh;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.55),
+                    rgba(0,0,0,0.55)
+                ),
+                url("https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=2000&q=85")
+                center / cover;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            max-width: 700px;
+        }
+
+
+        /* ================= GENERAL ================= */
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #777;
+        }
+
+
+        /* ================= ABOUT ================= */
+
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .about-text h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+
+        /* ================= INFO ================= */
+
+        .info-section {
+            background: #f3f0e8;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 25px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .info-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+
+        /* ================= ATTRACTIONS ================= */
+
+        .attractions {
+            background: white;
+        }
+
+        .attraction-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 25px;
+        }
+
+        .attraction-card {
+            background: #f7f7f7;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .attraction-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .attraction-content {
+            padding: 25px;
+        }
+
+        .attraction-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .attraction-content p {
+            color: #666;
+        }
+
+
+        /* ================= HIGHLIGHTS ================= */
+
+        .highlights {
+            background: #111;
+            color: white;
+        }
+
+        .highlights h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 40px;
+        }
+
+        .highlight-list {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .highlight-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+            font-size: 18px;
+        }
+
+        .highlight-item span {
+            color: #d4af37;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+
+        /* ================= ITINERARY ================= */
+
+        .itinerary {
+            background: #f7f7f7;
+        }
+
+        .timeline {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #d4af37;
+
+            border-radius: 0 10px 10px 0;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,.06);
+        }
+
+        .timeline-item h3 {
+            color: #d4af37;
+            margin-bottom: 8px;
+        }
+
+
+        /* ================= INCLUDED ================= */
+
+        .included {
+            background: white;
+        }
+
+        .included-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .included-box {
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .included-box h3 {
+            margin-bottom: 20px;
+            font-size: 25px;
+        }
+
+        .included-box ul {
+            list-style: none;
+        }
+
+        .included-box li {
+            margin: 12px 0;
+        }
+
+        .included-box li::before {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .yes {
+            background: #eef8ee;
+        }
+
+        .yes li::before {
+            content: "✓";
+            color: green;
+        }
+
+        .no {
+            background: #fff1f1;
+        }
+
+        .no li::before {
+            content: "✕";
+            color: red;
+        }
+
+
+        /* ================= BOOKING ================= */
+
+        .booking {
+            background: #f3f0e8;
+            text-align: center;
+        }
+
+        .booking h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: #d4af37;
+            font-size: 50px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .btn {
+            display: inline-block;
+
+            background: #d4af37;
+            color: white;
+
+            padding: 15px 35px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #b8941f;
+            transform: translateY(-2px);
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 30px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width: 768px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .included-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+                height: 300px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <nav>
+
+        <div class="logo">
+            Mernova TRAVEL
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="index.html">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html#tours">
+                    Tours
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html#booking">
+                    Booking
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html#premium">
+                    Premium Services
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html#contact">
+                    Contact
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Pyramids & Sphinx
+        </h1>
+
+        <p>
+            Step into the world of Ancient Egypt and discover
+            one of the greatest wonders of human civilization.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about">
+
+    <div class="container">
+
+        <div class="about-content">
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1200&q=85"
+                    alt="Pyramids of Giza"
+                >
+
+            </div>
+
+
+            <div class="about-text">
+
+                <h2>
+                    The Pyramids of Giza
+                </h2>
+
+                <p>
+                    The Pyramids of Giza are one of the most
+                    iconic archaeological sites in the world.
+                    They stand on the Giza Plateau near Cairo,
+                    Egypt.
+                </p>
+
+                <p>
+                    The complex includes three major pyramids:
+                    the Great Pyramid of Khufu, the Pyramid of
+                    Khafre, and the Pyramid of Menkaure.
+                </p>
+
+                <p>
+                    Built thousands of years ago, these monuments
+                    continue to attract millions of visitors from
+                    around the world every year.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= QUICK INFORMATION ================= -->
+
+<section class="info-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                Tour Information
+            </h2>
+
+            <p>
+                Everything you need to know before your visit.
+            </p>
+
+        </div>
+
+
+        <div class="info-grid">
+
+
+            <div class="info-card">
+
+                <div class="icon">
+                    📍
+                </div>
+
+                <h3>
+                    Location
+                </h3>
+
+                <p>
+                    Giza Plateau, Cairo, Egypt
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icon">
+                    ⏱️
+                </div>
+
+                <h3>
+                    Duration
+                </h3>
+
+                <p>
+                    Approximately 4–6 Hours
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icon">
+                    👨‍👩‍👧‍👦
+                </div>
+
+                <h3>
+                    Suitable For
+                </h3>
+
+                <p>
+                    Families, Couples & Groups
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="icon">
+                    🌍
+                </div>
+
+                <h3>
+                    Best Experience
+                </h3>
+
+                <p>
+                    Private Guided Tour
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= ATTRACTIONS ================= -->
+
+<section class="attractions">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                Main Attractions
+            </h2>
+
+            <p>
+                Discover the most famous landmarks of the Giza Plateau.
+            </p>
+
+        </div>
+
+
+        <div class="attraction-grid">
+
+
+            <div class="attraction-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1000&q=80"
+                    alt="Great Pyramid"
+                >
+
+                <div class="attraction-content">
+
+                    <h3>
+                        Great Pyramid of Khufu
+                    </h3>
+
+                    <p>
+                        The largest and most famous pyramid
+                        at the Giza complex and the only surviving
+                        wonder of the ancient world.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="attraction-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1000&q=80"
+                    alt="Pyramid of Khafre"
+                >
+
+                <div class="attraction-content">
+
+                    <h3>
+                        Pyramid of Khafre
+                    </h3>
+
+                    <p>
+                        The second-largest pyramid at Giza,
+                        famous for the remaining limestone
+                        casing at its summit.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="attraction-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1000&q=80"
+                    alt="Great Sphinx"
+                >
+
+                <div class="attraction-content">
+
+                    <h3>
+                        The Great Sphinx
+                    </h3>
+
+                    <p>
+                        A monumental limestone statue featuring
+                        the body of a lion and the head of a human.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= HIGHLIGHTS ================= -->
+
+<section class="highlights">
+
+    <div class="container">
+
+        <h2>
+            Tour Highlights
+        </h2>
+
+
+        <div class="highlight-list">
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Visit the Great Pyramid of Khufu.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Explore the Giza Plateau.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                See the Great Sphinx.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Learn about Ancient Egyptian civilization.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Take amazing photos of the pyramids.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Enjoy a professional tour guide.
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                Optional private transportation.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= ITINERARY ================= -->
+
+<section class="itinerary">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                Suggested Itinerary
+            </h2>
+
+            <p>
+                A typical experience with Elite Travel.
+            </p>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    09:00 AM — Hotel Pickup
+                </h3>
+
+                <p>
+                    Meet your private driver and start your
+                    journey from your hotel.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    10:00 AM — Giza Plateau
+                </h3>
+
+                <p>
+                    Explore the Great Pyramid of Khufu and
+                    learn about its fascinating history.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    12:00 PM — Great Sphinx
+                </h3>
+
+                <p>
+                    Visit the Great Sphinx and enjoy time
+                    for photographs.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    01:00 PM — Local Lunch
+                </h3>
+
+                <p>
+                    Optional traditional Egyptian lunch
+                    at a local restaurant.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    03:00 PM — Return
+                </h3>
+
+                <p>
+                    Return comfortably to your hotel.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= INCLUDED ================= -->
+
+<section class="included">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                What's Included?
+            </h2>
+
+        </div>
+
+
+        <div class="included-grid">
+
+
+            <div class="included-box yes">
+
+                <h3>
+                    Included
+                </h3>
+
+                <ul>
+
+                    <li>
+                        Professional tour guide
+                    </li>
+
+                    <li>
+                        Hotel pickup and drop-off
+                    </li>
+
+                    <li>
+                        Private transportation
+                    </li>
+
+                    <li>
+                        Bottled water
+                    </li>
+
+                    <li>
+                        Flexible itinerary
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="included-box no">
+
+                <h3>
+                    Not Included
+                </h3>
+
+                <ul>
+
+                    <li>
+                        Entrance tickets
+                    </li>
+
+                    <li>
+                        Personal expenses
+                    </li>
+
+                    <li>
+                        Lunch
+                    </li>
+
+                    <li>
+                        Optional activities
+                    </li>
+
+                    <li>
+                        Gratuities
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= BOOKING ================= -->
+
+<section class="booking">
+
+    <div class="container">
+
+        <h2>
+            Ready to Explore the Pyramids?
+        </h2>
+
+        <p>
+            Book your private Pyramids & Sphinx experience today.
+        </p>
+
+
+        <div class="price">
+            From $80
+        </div>
+
+
+        <a
+            href="index.html#booking"
+            class="btn"
+        >
+            Book This Tour
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 Mernova Travel. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

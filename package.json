@@ -1,0 +1,12 @@
+{
+    "name": "mernova-travel",
+    "version": "1.0.0",
+    "description": "Mernova Travel Website",
+    "main": "index.js",
+    "scripts": {
+      "start": "node index.js"
+    },
+    "engines": {
+      "node": ">=18"
+    }
+  }
